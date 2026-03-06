@@ -1,0 +1,103 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>TradingEngine.Api</name>
+    </assembly>
+    <members>
+        <member name="T:TradingEngine.Api.Controllers.MarketController">
+            <summary>
+            API controller for market data and statistics
+            </summary>
+        </member>
+        <member name="M:TradingEngine.Api.Controllers.MarketController.GetMarketStats(System.String)">
+            <summary>
+            Get market statistics for a trading symbol
+            </summary>
+            <param name="symbol">Trading symbol (e.g., BTCUSD, ETHUSD)</param>
+            <returns>Market statistics including 24h volume, high/low prices, and best bid/ask</returns>
+            <response code="200">Statistics retrieved successfully</response>
+        </member>
+        <member name="M:TradingEngine.Api.Controllers.MarketController.HealthCheck">
+            <summary>
+            Health check endpoint
+            </summary>
+        </member>
+        <member name="T:TradingEngine.Api.Controllers.OrderBookController">
+            <summary>
+            API controller for querying order book state
+            </summary>
+        </member>
+        <member name="M:TradingEngine.Api.Controllers.OrderBookController.GetOrderBook(System.String)">
+            <summary>
+            Get the current order book for a trading symbol
+            </summary>
+            <param name="symbol">Trading symbol (e.g., BTCUSD, ETHUSD)</param>
+            <returns>Order book with buy and sell orders</returns>
+            <response code="200">Order book retrieved successfully</response>
+        </member>
+        <member name="T:TradingEngine.Api.Controllers.OrdersController">
+            <summary>
+            API controller for order management operations
+            </summary>
+        </member>
+        <member name="M:TradingEngine.Api.Controllers.OrdersController.PlaceOrder(TradingEngine.Application.Commands.PlaceOrderCommand)">
+            <summary>
+            Place a new buy or sell order
+            </summary>
+            <param name="command">Order details</param>
+            <returns>Created order with current status</returns>
+            <response code="201">Order placed successfully</response>
+            <response code="400">Invalid order parameters</response>
+        </member>
+        <member name="M:TradingEngine.Api.Controllers.OrdersController.CancelOrder(System.Guid,System.String)">
+            <summary>
+            Cancel an existing order
+            </summary>
+            <param name="id">Order ID</param>
+            <param name="userId">User ID for authorization</param>
+            <returns>Success status</returns>
+            <response code="200">Order cancelled successfully</response>
+            <response code="404">Order not found</response>
+        </member>
+        <member name="T:TradingEngine.Api.Controllers.TradesController">
+            <summary>
+            API controller for querying executed trades
+            </summary>
+        </member>
+        <member name="M:TradingEngine.Api.Controllers.TradesController.GetTrades(System.String,System.Int32)">
+            <summary>
+            Get recent trades for a trading symbol
+            </summary>
+            <param name="symbol">Trading symbol (e.g., BTCUSD, ETHUSD)</param>
+            <param name="limit">Maximum number of trades to return (default: 50)</param>
+            <returns>List of recent trades</returns>
+            <response code="200">Trades retrieved successfully</response>
+        </member>
+        <member name="T:TradingEngine.Api.Hubs.MarketHub">
+            <summary>
+            SignalR hub for real-time market updates.
+            Clients can subscribe to specific symbols to receive live order and trade updates.
+            </summary>
+        </member>
+        <member name="M:TradingEngine.Api.Hubs.MarketHub.SubscribeToSymbol(System.String)">
+            <summary>
+            Subscribe to updates for a specific trading symbol
+            </summary>
+        </member>
+        <member name="M:TradingEngine.Api.Hubs.MarketHub.UnsubscribeFromSymbol(System.String)">
+            <summary>
+            Unsubscribe from updates for a specific symbol
+            </summary>
+        </member>
+        <member name="T:TradingEngine.Api.Hubs.IMarketHubService">
+            <summary>
+            Service for broadcasting market events to SignalR clients
+            </summary>
+        </member>
+        <member name="T:TradingEngine.Api.Middleware.ExceptionHandlingMiddleware">
+            <summary>
+            Global exception handling middleware for consistent error responses
+            </summary>
+        </member>
+    </members>
+</doc>

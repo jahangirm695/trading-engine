@@ -1,0 +1,24 @@
+2026-03-06 20:53:24.910 +05:00 [INF] Trading Engine API starting...
+2026-03-06 20:53:24.960 +05:00 [INF] Market Maintenance Service started
+2026-03-06 20:53:24.963 +05:00 [DBG] Performing market maintenance tasks
+2026-03-06 20:53:25.173 +05:00 [INF] Now listening on: https://localhost:53578
+2026-03-06 20:53:25.177 +05:00 [INF] Now listening on: http://localhost:53579
+2026-03-06 20:53:25.258 +05:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-03-06 20:53:25.260 +05:00 [INF] Hosting environment: Development
+2026-03-06 20:53:25.263 +05:00 [INF] Content root path: D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Api
+2026-03-06 20:54:22.742 +05:00 [INF] Trading Engine API starting...
+2026-03-06 20:54:22.789 +05:00 [INF] Market Maintenance Service started
+2026-03-06 20:54:22.792 +05:00 [DBG] Performing market maintenance tasks
+2026-03-06 20:54:22.951 +05:00 [INF] Now listening on: https://localhost:53578
+2026-03-06 20:54:22.955 +05:00 [INF] Now listening on: http://localhost:53579
+2026-03-06 20:54:23.051 +05:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-03-06 20:54:23.053 +05:00 [INF] Hosting environment: Development
+2026-03-06 20:54:23.055 +05:00 [INF] Content root path: D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Api
+2026-03-06 20:55:09.999 +05:00 [INF] Trading Engine API starting...
+2026-03-06 20:55:10.044 +05:00 [INF] Market Maintenance Service started
+2026-03-06 20:55:10.048 +05:00 [DBG] Performing market maintenance tasks
+2026-03-06 20:55:10.204 +05:00 [INF] Now listening on: https://localhost:53578
+2026-03-06 20:55:10.208 +05:00 [INF] Now listening on: http://localhost:53579
+2026-03-06 20:55:10.280 +05:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-03-06 20:55:10.281 +05:00 [INF] Hosting environment: Development
+2026-03-06 20:55:10.283 +05:00 [INF] Content root path: D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Api

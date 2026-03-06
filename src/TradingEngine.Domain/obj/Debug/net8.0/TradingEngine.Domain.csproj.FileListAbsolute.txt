@@ -1,0 +1,12 @@
+D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Domain\bin\Debug\net8.0\TradingEngine.Domain.deps.json
+D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Domain\bin\Debug\net8.0\TradingEngine.Domain.dll
+D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Domain\bin\Debug\net8.0\TradingEngine.Domain.pdb
+D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Domain\obj\Debug\net8.0\TradingEngine.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Domain\obj\Debug\net8.0\TradingEngine.Domain.AssemblyInfoInputs.cache
+D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Domain\obj\Debug\net8.0\TradingEngine.Domain.AssemblyInfo.cs
+D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Domain\obj\Debug\net8.0\TradingEngine.Domain.csproj.CoreCompileInputs.cache
+D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Domain\obj\Debug\net8.0\TradingEngine.Domain.dll
+D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Domain\obj\Debug\net8.0\refint\TradingEngine.Domain.dll
+D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Domain\obj\Debug\net8.0\TradingEngine.Domain.pdb
+D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Domain\obj\Debug\net8.0\ref\TradingEngine.Domain.dll
+D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Domain\obj\Debug\net8.0\TradingEngine.Domain.csproj.AssemblyReference.cache

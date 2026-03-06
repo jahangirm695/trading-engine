@@ -1,0 +1,67 @@
+2026-03-05 22:41:56.492 +05:00 [INF] Trading Engine API starting...
+2026-03-05 22:41:56.577 +05:00 [INF] Market Maintenance Service started
+2026-03-05 22:41:56.581 +05:00 [DBG] Performing market maintenance tasks
+2026-03-05 22:41:56.883 +05:00 [INF] Now listening on: https://localhost:53578
+2026-03-05 22:41:56.886 +05:00 [INF] Now listening on: http://localhost:53579
+2026-03-05 22:41:57.018 +05:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-03-05 22:41:57.019 +05:00 [INF] Hosting environment: Development
+2026-03-05 22:41:57.020 +05:00 [INF] Content root path: D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Api
+2026-03-05 22:42:13.745 +05:00 [DBG] Market stats retrieved for BTCUSD
+2026-03-05 22:44:14.042 +05:00 [DBG] Market stats retrieved for BTCUSD
+2026-03-05 22:44:41.005 +05:00 [DBG] Order book retrieved for BTCUSD
+2026-03-05 22:45:09.307 +05:00 [DBG] Retrieved 0 trades for BTCUSD
+2026-03-05 23:42:36.495 +05:00 [INF] Trading Engine API starting...
+2026-03-05 23:42:36.556 +05:00 [INF] Market Maintenance Service started
+2026-03-05 23:42:36.566 +05:00 [DBG] Performing market maintenance tasks
+2026-03-05 23:42:36.706 +05:00 [INF] Now listening on: https://localhost:53578
+2026-03-05 23:42:36.709 +05:00 [INF] Now listening on: http://localhost:53579
+2026-03-05 23:42:36.798 +05:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-03-05 23:42:36.800 +05:00 [INF] Hosting environment: Development
+2026-03-05 23:42:36.801 +05:00 [INF] Content root path: D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Api
+2026-03-05 23:43:17.281 +05:00 [DBG] Market stats retrieved for BTCUSD
+2026-03-05 23:43:58.244 +05:00 [INF] Processing PlaceOrderCommand for user seller1: Sell 5 TESTUSD @ 100
+2026-03-05 23:43:58.271 +05:00 [INF] Submitting order "8dbf32c5-661c-42ec-bdbf-bc5548212854" - "Sell" 5 TESTUSD @ 100
+2026-03-05 23:43:58.312 +05:00 [INF] Order "8dbf32c5-661c-42ec-bdbf-bc5548212854" added to book with remaining quantity 5
+2026-03-05 23:43:58.336 +05:00 [INF] Order "8dbf32c5-661c-42ec-bdbf-bc5548212854" placed successfully with status Open
+2026-03-05 23:43:58.345 +05:00 [INF] Order placed: "8dbf32c5-661c-42ec-bdbf-bc5548212854" - Sell 5 TESTUSD @ 100
+2026-03-05 23:44:26.886 +05:00 [INF] Processing PlaceOrderCommand for user buyer1: Buy 5 TESTUSD @ 100
+2026-03-05 23:44:26.897 +05:00 [INF] Submitting order "76c9c22a-da56-4dcc-85a1-d08fa0fc2fa1" - "Buy" 5 TESTUSD @ 100
+2026-03-05 23:44:26.920 +05:00 [INF] Matched 5 TESTUSD @ 100 - Buy Order: "76c9c22a-da56-4dcc-85a1-d08fa0fc2fa1", Sell Order: "8dbf32c5-661c-42ec-bdbf-bc5548212854"
+2026-03-05 23:44:26.933 +05:00 [INF] Order "76c9c22a-da56-4dcc-85a1-d08fa0fc2fa1" placed successfully with status Filled
+2026-03-05 23:44:26.950 +05:00 [INF] Order placed: "76c9c22a-da56-4dcc-85a1-d08fa0fc2fa1" - Buy 5 TESTUSD @ 100
+2026-03-05 23:44:27.044 +05:00 [INF] Trade executed: "8e6f2de6-889a-453d-b60c-5594f4c64fe5" - 5 TESTUSD @ 100
+2026-03-05 23:44:49.080 +05:00 [DBG] Order book retrieved for TESTUSD
+2026-03-05 23:45:59.242 +05:00 [DBG] Order book retrieved for TESTUSD
+2026-03-05 23:50:00.843 +05:00 [INF] Trading Engine API starting...
+2026-03-05 23:50:00.988 +05:00 [INF] Market Maintenance Service started
+2026-03-05 23:50:00.998 +05:00 [DBG] Performing market maintenance tasks
+2026-03-05 23:50:01.371 +05:00 [INF] Now listening on: https://localhost:53578
+2026-03-05 23:50:01.381 +05:00 [INF] Now listening on: http://localhost:53579
+2026-03-05 23:50:01.603 +05:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-03-05 23:50:01.605 +05:00 [INF] Hosting environment: Development
+2026-03-05 23:50:01.608 +05:00 [INF] Content root path: D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Api
+2026-03-05 23:50:15.645 +05:00 [DBG] Order book retrieved for TESTUSD
+2026-03-05 23:50:33.120 +05:00 [DBG] Order book retrieved for TESTUSD
+2026-03-05 23:52:10.347 +05:00 [INF] Trading Engine API starting...
+2026-03-05 23:52:10.547 +05:00 [INF] Market Maintenance Service started
+2026-03-05 23:52:10.555 +05:00 [DBG] Performing market maintenance tasks
+2026-03-05 23:52:10.979 +05:00 [INF] Now listening on: https://localhost:53578
+2026-03-05 23:52:10.985 +05:00 [INF] Now listening on: http://localhost:53579
+2026-03-05 23:52:11.230 +05:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-03-05 23:52:11.237 +05:00 [INF] Hosting environment: Development
+2026-03-05 23:52:11.242 +05:00 [INF] Content root path: D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Api
+2026-03-05 23:52:22.478 +05:00 [DBG] Retrieved 1 trades for TESTUSD
+2026-03-05 23:54:49.592 +05:00 [INF] Trading Engine API starting...
+2026-03-05 23:54:49.744 +05:00 [INF] Market Maintenance Service started
+2026-03-05 23:54:49.752 +05:00 [DBG] Performing market maintenance tasks
+2026-03-05 23:54:50.120 +05:00 [INF] Now listening on: https://localhost:53578
+2026-03-05 23:54:50.130 +05:00 [INF] Now listening on: http://localhost:53579
+2026-03-05 23:54:50.732 +05:00 [INF] Application started. Press Ctrl+C to shut down.
+2026-03-05 23:54:50.735 +05:00 [INF] Hosting environment: Development
+2026-03-05 23:54:50.739 +05:00 [INF] Content root path: D:\VibeProjects\TradingEngine\TradingEngine\src\TradingEngine.Api
+2026-03-05 23:55:00.491 +05:00 [INF] Getting order book for symbol: TESTUSD
+2026-03-05 23:55:00.502 +05:00 [INF] In-memory order book: 0 buy orders, 0 sell orders
+2026-03-05 23:55:00.516 +05:00 [INF] In-memory order book is empty, querying database...
+2026-03-05 23:55:01.558 +05:00 [INF] Database returned 2 orders
+2026-03-05 23:55:01.574 +05:00 [INF] After filtering: 1 buy orders, 1 sell orders
+2026-03-05 23:55:01.626 +05:00 [DBG] Order book retrieved for TESTUSD
