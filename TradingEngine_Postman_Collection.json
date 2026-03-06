@@ -1,0 +1,1047 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		"name": "Trading Engine API",
+		"description": "Complete API collection for the Real-Time Trading Order Matching Engine.\n\nThis collection includes all endpoints for:\n- Placing and canceling orders\n- Querying order books\n- Retrieving trade history\n- Getting market statistics\n\nBase URLs:\n- Local: https://localhost:5001\n- Docker: http://localhost:5000",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Orders",
+			"item": [
+				{
+					"name": "Place Buy Order",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test(\"Response has orderId\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('orderId');",
+									"    pm.environment.set(\"lastOrderId\", jsonData.orderId);",
+									"});",
+									"",
+									"pm.test(\"Order status is Open or Filled\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(['Open', 'PartiallyFilled', 'Filled']).to.include(jsonData.status);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": \"trader001\",\n  \"symbol\": \"BTCUSD\",\n  \"side\": \"Buy\",\n  \"price\": 50000.00,\n  \"quantity\": 2.5\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/place",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"place"
+							]
+						},
+						"description": "Place a new buy order on the exchange. The order will be automatically matched if there are compatible sell orders at or below the specified price."
+					},
+					"response": [
+						{
+							"name": "Success - Order Placed",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"userId\": \"trader001\",\n  \"symbol\": \"BTCUSD\",\n  \"side\": \"Buy\",\n  \"price\": 50000.00,\n  \"quantity\": 2.5\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/orders/place",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"place"
+									]
+								}
+							},
+							"status": "Created",
+							"code": 201,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"orderId\": \"a1b2c3d4-e5f6-7890-abcd-ef1234567890\",\n  \"userId\": \"trader001\",\n  \"symbol\": \"BTCUSD\",\n  \"side\": \"Buy\",\n  \"price\": 50000.00,\n  \"quantity\": 2.5,\n  \"remainingQuantity\": 2.5,\n  \"status\": \"Open\",\n  \"createdAt\": \"2024-01-15T14:30:00Z\",\n  \"updatedAt\": null\n}"
+						}
+					]
+				},
+				{
+					"name": "Place Sell Order",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 201\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"pm.test(\"Response has orderId\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('orderId');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": \"trader002\",\n  \"symbol\": \"BTCUSD\",\n  \"side\": \"Sell\",\n  \"price\": 49500.00,\n  \"quantity\": 1.5\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/place",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"place"
+							]
+						},
+						"description": "Place a new sell order. This will match with any buy orders at or above the specified price."
+					},
+					"response": []
+				},
+				{
+					"name": "Place Order - ETHUSD",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"userId\": \"trader003\",\n  \"symbol\": \"ETHUSD\",\n  \"side\": \"Buy\",\n  \"price\": 3000.00,\n  \"quantity\": 10.0\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/place",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								"place"
+							]
+						},
+						"description": "Example of placing an order for a different trading pair (ETHUSD)."
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Order",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200 or 404\", function () {",
+									"    pm.expect([200, 404]).to.include(pm.response.code);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orders/:orderId?userId=trader001",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"orders",
+								":orderId"
+							],
+							"query": [
+								{
+									"key": "userId",
+									"value": "trader001",
+									"description": "User ID for authorization"
+								}
+							],
+							"variable": [
+								{
+									"key": "orderId",
+									"value": "{{lastOrderId}}",
+									"description": "Order ID to cancel"
+								}
+							]
+						},
+						"description": "Cancel an existing open or partially filled order. Filled orders cannot be cancelled."
+					},
+					"response": [
+						{
+							"name": "Success - Order Cancelled",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/orders/a1b2c3d4-e5f6-7890-abcd-ef1234567890?userId=trader001",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+									],
+									"query": [
+										{
+											"key": "userId",
+											"value": "trader001"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"message\": \"Order cancelled successfully\"\n}"
+						},
+						{
+							"name": "Order Not Found",
+							"originalRequest": {
+								"method": "DELETE",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/orders/invalid-id?userId=trader001",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"invalid-id"
+									],
+									"query": [
+										{
+											"key": "userId",
+											"value": "trader001"
+										}
+									]
+								}
+							},
+							"status": "Not Found",
+							"code": 404,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"error\": \"Order not found or already completed\"\n}"
+						}
+					]
+				}
+			],
+			"description": "Endpoints for managing orders - placing buy/sell orders and cancelling existing orders."
+		},
+		{
+			"name": "Order Book",
+			"item": [
+				{
+					"name": "Get Order Book - BTCUSD",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has buyOrders and sellOrders\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('buyOrders');",
+									"    pm.expect(jsonData).to.have.property('sellOrders');",
+									"    pm.expect(jsonData).to.have.property('symbol');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orderbook/BTCUSD",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"orderbook",
+								"BTCUSD"
+							]
+						},
+						"description": "Get the current order book state for BTCUSD, showing all open buy and sell orders sorted by price-time priority."
+					},
+					"response": [
+						{
+							"name": "Success - Order Book Retrieved",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/orderbook/BTCUSD",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"orderbook",
+										"BTCUSD"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"symbol\": \"BTCUSD\",\n  \"buyOrders\": [\n    {\n      \"orderId\": \"order-1\",\n      \"userId\": \"trader001\",\n      \"symbol\": \"BTCUSD\",\n      \"side\": \"Buy\",\n      \"price\": 50000.00,\n      \"quantity\": 2.5,\n      \"remainingQuantity\": 2.5,\n      \"status\": \"Open\",\n      \"createdAt\": \"2024-01-15T14:30:00Z\"\n    },\n    {\n      \"orderId\": \"order-2\",\n      \"userId\": \"trader002\",\n      \"symbol\": \"BTCUSD\",\n      \"side\": \"Buy\",\n      \"price\": 49900.00,\n      \"quantity\": 1.0,\n      \"remainingQuantity\": 1.0,\n      \"status\": \"Open\",\n      \"createdAt\": \"2024-01-15T14:31:00Z\"\n    }\n  ],\n  \"sellOrders\": [\n    {\n      \"orderId\": \"order-3\",\n      \"userId\": \"trader003\",\n      \"symbol\": \"BTCUSD\",\n      \"side\": \"Sell\",\n      \"price\": 50100.00,\n      \"quantity\": 3.0,\n      \"remainingQuantity\": 3.0,\n      \"status\": \"Open\",\n      \"createdAt\": \"2024-01-15T14:32:00Z\"\n    }\n  ],\n  \"timestamp\": \"2024-01-15T14:35:00Z\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Order Book - ETHUSD",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/orderbook/ETHUSD",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"orderbook",
+								"ETHUSD"
+							]
+						},
+						"description": "Get the current order book for ETHUSD trading pair."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for querying the current state of order books for different trading symbols."
+		},
+		{
+			"name": "Trades",
+			"item": [
+				{
+					"name": "Get Recent Trades - BTCUSD",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response is an array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/trades/BTCUSD?limit=50",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"trades",
+								"BTCUSD"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "50",
+									"description": "Maximum number of trades to return (default: 50)"
+								}
+							]
+						},
+						"description": "Get the most recent executed trades for BTCUSD. Default limit is 50, maximum is 1000."
+					},
+					"response": [
+						{
+							"name": "Success - Trades Retrieved",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/trades/BTCUSD?limit=50",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"trades",
+										"BTCUSD"
+									],
+									"query": [
+										{
+											"key": "limit",
+											"value": "50"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "[\n  {\n    \"tradeId\": \"trade-123\",\n    \"buyOrderId\": \"order-456\",\n    \"sellOrderId\": \"order-789\",\n    \"symbol\": \"BTCUSD\",\n    \"price\": 49500.00,\n    \"quantity\": 1.0,\n    \"executedAt\": \"2024-01-15T14:31:00Z\"\n  },\n  {\n    \"tradeId\": \"trade-124\",\n    \"buyOrderId\": \"order-460\",\n    \"sellOrderId\": \"order-790\",\n    \"symbol\": \"BTCUSD\",\n    \"price\": 49600.00,\n    \"quantity\": 0.5,\n    \"executedAt\": \"2024-01-15T14:30:00Z\"\n  }\n]"
+						}
+					]
+				},
+				{
+					"name": "Get Recent Trades - ETHUSD (10 limit)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/trades/ETHUSD?limit=10",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"trades",
+								"ETHUSD"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						},
+						"description": "Get the last 10 trades for ETHUSD."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for querying executed trade history for different symbols."
+		},
+		{
+			"name": "Market Data",
+			"item": [
+				{
+					"name": "Get Market Stats - BTCUSD",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"Response has market statistics\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property('symbol');",
+									"    pm.expect(jsonData).to.have.property('volume24h');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/market/stats?symbol=BTCUSD",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"market",
+								"stats"
+							],
+							"query": [
+								{
+									"key": "symbol",
+									"value": "BTCUSD",
+									"description": "Trading symbol"
+								}
+							]
+						},
+						"description": "Get 24-hour market statistics including volume, high/low prices, and best bid/ask prices."
+					},
+					"response": [
+						{
+							"name": "Success - Market Stats Retrieved",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/market/stats?symbol=BTCUSD",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"market",
+										"stats"
+									],
+									"query": [
+										{
+											"key": "symbol",
+											"value": "BTCUSD"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"symbol\": \"BTCUSD\",\n  \"lastPrice\": 49500.00,\n  \"highPrice24h\": 51200.00,\n  \"lowPrice24h\": 48100.00,\n  \"volume24h\": 156.8,\n  \"totalTrades24h\": 1523,\n  \"bestBidPrice\": 50000.00,\n  \"bestAskPrice\": 50100.00,\n  \"timestamp\": \"2024-01-15T14:35:00Z\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Market Stats - ETHUSD",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/market/stats?symbol=ETHUSD",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"market",
+								"stats"
+							],
+							"query": [
+								{
+									"key": "symbol",
+									"value": "ETHUSD"
+								}
+							]
+						},
+						"description": "Get market statistics for ETHUSD trading pair."
+					},
+					"response": []
+				},
+				{
+					"name": "Health Check",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"pm.test(\"API is healthy\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql('healthy');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/market/health",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"market",
+								"health"
+							]
+						},
+						"description": "Health check endpoint to verify the API is running correctly."
+					},
+					"response": [
+						{
+							"name": "Healthy",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/market/health",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"market",
+										"health"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"status\": \"healthy\",\n  \"timestamp\": \"2024-01-15T14:35:00Z\",\n  \"version\": \"1.0.0\"\n}"
+						}
+					]
+				}
+			],
+			"description": "Endpoints for market data and system health monitoring."
+		},
+		{
+			"name": "Test Scenarios",
+			"item": [
+				{
+					"name": "Scenario 1: Simple Match",
+					"item": [
+						{
+							"name": "1. Place Sell Order",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"userId\": \"seller1\",\n  \"symbol\": \"TESTUSD\",\n  \"side\": \"Sell\",\n  \"price\": 100.00,\n  \"quantity\": 5.0\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/orders/place",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"place"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "2. Place Matching Buy Order",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"userId\": \"buyer1\",\n  \"symbol\": \"TESTUSD\",\n  \"side\": \"Buy\",\n  \"price\": 100.00,\n  \"quantity\": 5.0\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/orders/place",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"place"
+									]
+								},
+								"description": "This should match the sell order and create a trade at 100.00 for 5.0 quantity."
+							},
+							"response": []
+						},
+						{
+							"name": "3. Verify Trade Executed",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/trades/TESTUSD?limit=1",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"trades",
+										"TESTUSD"
+									],
+									"query": [
+										{
+											"key": "limit",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					],
+					"description": "Test scenario demonstrating a simple buy-sell match."
+				},
+				{
+					"name": "Scenario 2: Partial Fill",
+					"item": [
+						{
+							"name": "1. Place Large Sell Order",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"userId\": \"seller2\",\n  \"symbol\": \"PARTUSD\",\n  \"side\": \"Sell\",\n  \"price\": 200.00,\n  \"quantity\": 10.0\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/orders/place",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"place"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "2. Place Smaller Buy Order",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"userId\": \"buyer2\",\n  \"symbol\": \"PARTUSD\",\n  \"side\": \"Buy\",\n  \"price\": 200.00,\n  \"quantity\": 3.0\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/orders/place",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"place"
+									]
+								},
+								"description": "This should partially fill the sell order (3.0 out of 10.0)."
+							},
+							"response": []
+						},
+						{
+							"name": "3. Check Order Book",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/orderbook/PARTUSD",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"orderbook",
+										"PARTUSD"
+									]
+								},
+								"description": "The sell order should show remainingQuantity: 7.0 and status: PartiallyFilled."
+							},
+							"response": []
+						}
+					],
+					"description": "Test scenario demonstrating partial order fills."
+				},
+				{
+					"name": "Scenario 3: Multiple Matches",
+					"item": [
+						{
+							"name": "1. Place Sell Order #1",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"userId\": \"s1\",\n  \"symbol\": \"MULTIUSD\",\n  \"side\": \"Sell\",\n  \"price\": 300.00,\n  \"quantity\": 1.0\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/orders/place",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"place"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "2. Place Sell Order #2",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"userId\": \"s2\",\n  \"symbol\": \"MULTIUSD\",\n  \"side\": \"Sell\",\n  \"price\": 305.00,\n  \"quantity\": 1.5\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/orders/place",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"place"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "3. Place Sell Order #3",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"userId\": \"s3\",\n  \"symbol\": \"MULTIUSD\",\n  \"side\": \"Sell\",\n  \"price\": 310.00,\n  \"quantity\": 2.0\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/orders/place",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"place"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "4. Place Large Buy Order",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"userId\": \"b1\",\n  \"symbol\": \"MULTIUSD\",\n  \"side\": \"Buy\",\n  \"price\": 310.00,\n  \"quantity\": 3.0\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/orders/place",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"orders",
+										"place"
+									]
+								},
+								"description": "This should match all three sell orders in price order: 1.0 @ 300, 1.5 @ 305, 0.5 @ 310."
+							},
+							"response": []
+						},
+						{
+							"name": "5. Verify Multiple Trades",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{baseUrl}}/api/trades/MULTIUSD?limit=10",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"trades",
+										"MULTIUSD"
+									],
+									"query": [
+										{
+											"key": "limit",
+											"value": "10"
+										}
+									]
+								},
+								"description": "Should show 3 trades from the single buy order."
+							},
+							"response": []
+						}
+					],
+					"description": "Test scenario demonstrating a single order matching multiple opposite orders."
+				}
+			],
+			"description": "Pre-configured test scenarios to demonstrate the matching engine functionality."
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "https://localhost:5001",
+			"type": "string"
+		},
+		{
+			"key": "lastOrderId",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
